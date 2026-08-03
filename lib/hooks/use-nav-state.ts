@@ -20,7 +20,8 @@ export function useScrolled(threshold = 8) {
  * True once the element with `id` has scrolled fully above the fixed nav —
  * i.e. the nav is no longer sitting on top of it.
  */
-export function usePastSection(id: string, offset = 76) {
+/** `offset` should track the --height-nav token. */
+export function usePastSection(id: string, offset = 62) {
   const [past, setPast] = useState(false);
 
   useEffect(() => {

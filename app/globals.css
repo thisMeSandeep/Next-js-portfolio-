@@ -79,10 +79,12 @@
   --color-button-light-hover: var(--warm-100);
 
   /* Glass — navbar on scroll, hero cards over video */
-  --glass-bg: rgb(255 255 255 / 0.62);
-  --glass-bg-strong: rgb(255 255 255 / 0.78);
-  --glass-border: rgb(255 255 255 / 0.55);
-  --glass-blur: 18px;
+  --glass-bg: rgb(255 255 255 / 0.5);
+  --glass-bg-strong: rgb(255 255 255 / 0.7);
+  --glass-border: rgb(255 255 255 / 0.6);
+  --glass-blur: 30px;
+  --glass-saturate: 190%;
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.6);
 
   /* Hero — always sits over video, so its own scale */
   --color-hero-ink: #ffffff;
@@ -130,9 +132,10 @@
   --color-button-light: var(--warm-950);
   --color-button-light-hover: #24231e;
 
-  --glass-bg: rgb(18 18 16 / 0.6);
-  --glass-bg-strong: rgb(18 18 16 / 0.8);
-  --glass-border: rgb(255 255 255 / 0.1);
+  --glass-bg: rgb(18 18 16 / 0.5);
+  --glass-bg-strong: rgb(18 18 16 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.14);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
 
   --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.45), 0 1px 2px rgb(0 0 0 / 0.3);
@@ -209,8 +212,8 @@
   --text-heading: 2.25rem; /* 36px — section heading (mobile) */
   --text-heading--line-height: 1.18;
   --text-heading--letter-spacing: -0.02em;
-  --text-heading-lg: 3.25rem; /* 52px — section heading (desktop) */
-  --text-heading-lg--line-height: 1.14;
+  --text-heading-lg: 2.75rem; /* 44px — section heading (desktop) */
+  --text-heading-lg--line-height: 1.2;
   --text-heading-lg--letter-spacing: -0.025em;
   --text-display: 4.25rem; /* 68px — hero */
   --text-display--line-height: 1.06;
@@ -245,7 +248,7 @@
   --duration-slow: 520ms;
 
   /* Chrome */
-  --height-nav: 76px;
+  --height-nav: 62px;
 }
 
 /* ==========================================================================
@@ -308,8 +311,11 @@
 @utility glass-panel {
   background-color: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate))
+    brightness(1.05);
+  -webkit-backdrop-filter: blur(var(--glass-blur))
+    saturate(var(--glass-saturate)) brightness(1.05);
+  box-shadow: var(--glass-highlight), var(--shadow-md);
 }
 
 /* Frosted card sitting over the hero video */

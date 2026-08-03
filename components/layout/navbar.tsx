@@ -31,7 +31,7 @@ export function Navbar({ heroId = "hero" }: { heroId?: string }) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color,box-shadow] duration-[var(--duration-base)] ease-out-soft",
         scrolled
-          ? "glass-panel border-x-0 border-t-0 shadow-sm"
+          ? "glass-panel border-x-0 border-t-0"
           : "border-b border-transparent bg-transparent",
       )}
     >
