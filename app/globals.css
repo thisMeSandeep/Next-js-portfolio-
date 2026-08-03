@@ -197,8 +197,8 @@
   --text-caption--line-height: 1.5;
   --text-body-sm: 0.875rem; /* 14px — card copy */
   --text-body-sm--line-height: 1.65;
-  --text-body: 0.9375rem; /* 15px — section lede */
-  --text-body--line-height: 1.7;
+  --text-body: 0.9375rem; /* 15px — section lede, card copy */
+  --text-body--line-height: 1.6;
   --text-body-lg: 1.0625rem; /* 17px — hero lede */
   --text-body-lg--line-height: 1.6;
 
