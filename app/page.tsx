@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/hero/hero-section";
 import { Navbar } from "@/components/layout/navbar";
+import { Approach } from "@/components/sections/approach";
 import { BelowHero } from "@/components/sections/below-hero";
 import { Capabilities } from "@/components/sections/capabilities/capabilities";
 import { SelectedWork } from "@/components/sections/selected-work/selected-work";
@@ -14,6 +15,7 @@ export default function Home() {
 
         <SelectedWork />
         <Capabilities />
+        <Approach />
       </main>
     </>
   );
