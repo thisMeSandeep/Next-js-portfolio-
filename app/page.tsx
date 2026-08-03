@@ -4,6 +4,7 @@ import { Approach } from "@/components/sections/approach";
 import { BelowHero } from "@/components/sections/below-hero";
 import { Capabilities } from "@/components/sections/capabilities/capabilities";
 import { SelectedWork } from "@/components/sections/selected-work/selected-work";
+import { Stack } from "@/components/sections/stack";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <SelectedWork />
         <Capabilities />
         <Approach />
+        <Stack />
       </main>
     </>
   );

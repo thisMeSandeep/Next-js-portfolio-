@@ -33,9 +33,10 @@
   --orange-600: #e03200;
 
   /* Utility hues */
-  --green-500: #5dc942;
-  --red-500: #ee5c55;
-  --yellow-500: #f8bc45;
+  --green-500: #008f64; /* status — available, saved */
+  --traffic-red: #ff4c45;
+  --traffic-amber: #ffbe00;
+  --traffic-green: #00d22b;
 }
 
 /* ==========================================================================
@@ -69,8 +70,9 @@
   --color-accent-hover: var(--orange-600);
   --color-accent-ink: #ffffff;
   --color-success: var(--green-500);
-  --color-caution: var(--yellow-500);
-  --color-danger: var(--red-500);
+  --color-terminal-red: var(--traffic-red);
+  --color-terminal-amber: var(--traffic-amber);
+  --color-terminal-green: var(--traffic-green);
 
   /* Controls */
   --color-button-dark: rgb(0 0 0 / 0.42);
@@ -169,8 +171,9 @@
   --color-accent-hover: var(--color-accent-hover);
   --color-accent-ink: var(--color-accent-ink);
   --color-success: var(--color-success);
-  --color-caution: var(--color-caution);
-  --color-danger: var(--color-danger);
+  --color-terminal-red: var(--color-terminal-red);
+  --color-terminal-amber: var(--color-terminal-amber);
+  --color-terminal-green: var(--color-terminal-green);
 
   --color-button-dark: var(--color-button-dark);
   --color-button-dark-hover: var(--color-button-dark-hover);
