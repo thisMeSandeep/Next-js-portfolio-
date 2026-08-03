@@ -16,6 +16,8 @@ Keep evething modular , create proper  design tokens in global.css
 
 Follow design Images to create the UI and try to make it as close as possible to design Images.
 
+Instead of hardcoding content in JSX , create a ts file with data for each section .
+
 
 # Each section description 
 

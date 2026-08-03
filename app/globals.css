@@ -1,26 +1,322 @@
 @import "tailwindcss";
 
+/* Dark mode is driven by [data-theme="dark"] on <html> (set by ThemeProvider). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ==========================================================================
+   1. PRIMITIVES — raw values, never used directly in components
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm neutral ramp (sampled from the design) */
+  --warm-50: #ffffff;
+  --warm-75: #fbfbf9;
+  --warm-100: #f7f7f4;
+  --warm-150: #f2f1ec;
+  --warm-200: #e6e5e0;
+  --warm-300: #d5d3cc;
+  --warm-400: #b3b1a8;
+  --warm-500: #8c897f;
+  --warm-600: #6d6c65;
+  --warm-700: #4b4a43;
+  --warm-800: #34332c;
+  --warm-900: #26251e;
+  --warm-950: #1b1b17;
+  --warm-1000: #121210;
+
+  /* Cream — About / Contact backdrop image tones */
+  --cream-100: #f7f3eb;
+  --cream-200: #efe7da;
+
+  /* Brand */
+  --orange-400: #f2664e;
+  --orange-500: #ee4e34;
+  --orange-600: #d8402a;
+
+  /* Utility hues */
+  --green-500: #5dc942;
+  --red-500: #ee5c55;
+  --yellow-500: #f8bc45;
 }
 
+/* ==========================================================================
+   2. SEMANTIC TOKENS — light theme (default)
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-canvas: var(--warm-100);
+  --color-surface: var(--warm-50);
+  --color-surface-muted: var(--warm-75);
+  --color-surface-sunken: var(--warm-150);
+  --color-surface-warm: var(--cream-100);
+
+  /* Text */
+  --color-ink: var(--warm-900);
+  --color-ink-secondary: var(--warm-700);
+  --color-ink-muted: var(--warm-600);
+  --color-ink-faint: var(--warm-500);
+  --color-ink-inverted: var(--warm-50);
+
+  /* Lines */
+  --color-border: var(--warm-200);
+  --color-border-strong: var(--warm-300);
+  --color-border-faint: color-mix(in srgb, var(--warm-200) 60%, transparent);
+
+  /* Brand + status */
+  --color-accent: var(--orange-500);
+  --color-accent-hover: var(--orange-600);
+  --color-accent-ink: #ffffff;
+  --color-success: var(--green-500);
+  --color-caution: var(--yellow-500);
+  --color-danger: var(--red-500);
+
+  /* Controls */
+  --color-button-dark: rgb(0 0 0 / 0.42);
+  --color-button-dark-hover: rgb(0 0 0 / 0.55);
+  --color-button-light: var(--warm-50);
+  --color-button-light-hover: var(--warm-100);
+
+  /* Glass — navbar on scroll, hero cards over video */
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-bg-strong: rgb(255 255 255 / 0.78);
+  --glass-border: rgb(255 255 255 / 0.55);
+  --glass-blur: 18px;
+
+  /* Hero — always sits over video, so its own scale */
+  --color-hero-ink: #ffffff;
+  --color-hero-ink-muted: rgb(255 255 255 / 0.78);
+  --color-hero-ink-faint: rgb(255 255 255 / 0.6);
+  --hero-panel-bg: rgb(20 22 18 / 0.42);
+  --hero-panel-border: rgb(255 255 255 / 0.18);
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgb(38 37 30 / 0.04);
+  --shadow-sm: 0 1px 3px rgb(38 37 30 / 0.06), 0 1px 2px rgb(38 37 30 / 0.04);
+  --shadow-md: 0 4px 16px rgb(38 37 30 / 0.06);
+  --shadow-lg: 0 18px 48px rgb(38 37 30 / 0.1);
+  --shadow-glass: 0 8px 32px rgb(20 22 18 / 0.18);
+}
+
+/* ==========================================================================
+   3. SEMANTIC TOKENS — dark theme
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-canvas: var(--warm-1000);
+  --color-surface: var(--warm-950);
+  --color-surface-muted: #171714;
+  --color-surface-sunken: #0d0d0b;
+  --color-surface-warm: #17140f;
+
+  --color-ink: #f4f3ee;
+  --color-ink-secondary: #cfcdc4;
+  --color-ink-muted: #a3a099;
+  --color-ink-faint: #7d7a72;
+  --color-ink-inverted: var(--warm-900);
+
+  --color-border: #2e2d28;
+  --color-border-strong: #403e37;
+  --color-border-faint: rgb(255 255 255 / 0.07);
+
+  --color-accent: var(--orange-400);
+  --color-accent-hover: var(--orange-500);
+  --color-accent-ink: #ffffff;
+
+  --color-button-dark: rgb(0 0 0 / 0.45);
+  --color-button-dark-hover: rgb(0 0 0 / 0.6);
+  --color-button-light: var(--warm-950);
+  --color-button-light-hover: #24231e;
+
+  --glass-bg: rgb(18 18 16 / 0.6);
+  --glass-bg-strong: rgb(18 18 16 / 0.8);
+  --glass-border: rgb(255 255 255 / 0.1);
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.45), 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 18px 48px rgb(0 0 0 / 0.55);
+  --shadow-glass: 0 8px 32px rgb(0 0 0 / 0.45);
+}
+
+/* ==========================================================================
+   4. TAILWIND THEME — exposes tokens as utilities (bg-canvas, text-ink, …)
+   ========================================================================== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-surface-warm: var(--color-surface-warm);
+
+  --color-ink: var(--color-ink);
+  --color-ink-secondary: var(--color-ink-secondary);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-ink-inverted: var(--color-ink-inverted);
+
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-faint: var(--color-border-faint);
+
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-success: var(--color-success);
+  --color-caution: var(--color-caution);
+  --color-danger: var(--color-danger);
+
+  --color-button-dark: var(--color-button-dark);
+  --color-button-dark-hover: var(--color-button-dark-hover);
+  --color-button-light: var(--color-button-light);
+  --color-button-light-hover: var(--color-button-light-hover);
+
+  --color-hero-ink: var(--color-hero-ink);
+  --color-hero-ink-muted: var(--color-hero-ink-muted);
+  --color-hero-ink-faint: var(--color-hero-ink-faint);
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale */
+  --text-mono-xs: 0.6875rem; /* 11px — eyebrows, tags */
+  --text-mono-xs--line-height: 1.1;
+  --text-mono-xs--letter-spacing: 0.1em;
+  --text-mono-sm: 0.75rem; /* 12px — meta rows, labels */
+  --text-mono-sm--line-height: 1.4;
+  --text-mono-sm--letter-spacing: 0.04em;
+
+  --text-caption: 0.8125rem; /* 13px */
+  --text-caption--line-height: 1.5;
+  --text-body-sm: 0.875rem; /* 14px — card copy */
+  --text-body-sm--line-height: 1.65;
+  --text-body: 0.9375rem; /* 15px — section lede */
+  --text-body--line-height: 1.7;
+  --text-body-lg: 1.0625rem; /* 17px — hero lede */
+  --text-body-lg--line-height: 1.6;
+
+  --text-title-sm: 1rem; /* 16px — approach card title */
+  --text-title-sm--line-height: 1.4;
+  --text-title: 1.3125rem; /* 21px — capability card title */
+  --text-title--line-height: 1.35;
+  --text-title-lg: 1.75rem; /* 28px — project title */
+  --text-title-lg--line-height: 1.25;
+
+  --text-heading: 2.25rem; /* 36px — section heading (mobile) */
+  --text-heading--line-height: 1.18;
+  --text-heading--letter-spacing: -0.02em;
+  --text-heading-lg: 3.25rem; /* 52px — section heading (desktop) */
+  --text-heading-lg--line-height: 1.14;
+  --text-heading-lg--letter-spacing: -0.025em;
+  --text-display: 4.5rem; /* 72px — hero */
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.03em;
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 22px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-glass: var(--shadow-glass);
+
+  /* Layout */
+  --spacing-gutter: 1.5rem;
+  --spacing-section: 7.5rem; /* vertical rhythm between sections */
+  --container-content: 1160px;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 520ms;
+
+  /* Chrome */
+  --height-nav: 76px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ==========================================================================
+   5. BASE
+   ========================================================================== */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   6. PRIMITIVE UTILITIES — shared across sections
+   ========================================================================== */
+@utility container-content {
+  width: 100%;
+  max-width: calc(var(--container-content) + var(--spacing-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Mono eyebrow: "02 CAPABILITIES", "WHAT I DO" */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+@utility glass-panel {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+}
+
+/* Frosted card sitting over the hero video */
+@utility hero-panel {
+  background-color: var(--hero-panel-bg);
+  border: 1px solid var(--hero-panel-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(130%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(130%);
+  box-shadow: var(--shadow-glass);
 }
