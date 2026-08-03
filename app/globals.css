@@ -28,9 +28,9 @@
   --cream-200: #efe7da;
 
   /* Brand */
-  --orange-400: #f2664e;
-  --orange-500: #ee4e34;
-  --orange-600: #d8402a;
+  --orange-400: #ff5c33;
+  --orange-500: #ff3900;
+  --orange-600: #e03200;
 
   /* Utility hues */
   --green-500: #5dc942;
@@ -212,7 +212,7 @@
   --text-heading-lg: 3.25rem; /* 52px — section heading (desktop) */
   --text-heading-lg--line-height: 1.14;
   --text-heading-lg--letter-spacing: -0.025em;
-  --text-display: 4.5rem; /* 72px — hero */
+  --text-display: 4.25rem; /* 68px — hero */
   --text-display--line-height: 1.06;
   --text-display--letter-spacing: -0.03em;
 
