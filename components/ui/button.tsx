@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 
 export type ButtonVariant =
   | "accent" // solid orange — primary CTA
+  | "outline" // white with a hairline — secondary CTA on light sections
   | "glass" // frosted outline over the hero video
   | "dark" // translucent black pill — nav CTA over the hero
   | "light"; // solid white pill — nav CTA past the hero
@@ -16,6 +17,8 @@ const base =
 const variants: Record<ButtonVariant, string> = {
   accent:
     "rounded-md bg-accent text-accent-ink shadow-sm hover:bg-accent-hover",
+  outline:
+    "rounded-md border border-border-strong bg-surface text-ink hover:border-ink-faint hover:bg-canvas",
   glass:
     "rounded-md border border-white/35 bg-white/8 text-hero-ink backdrop-blur-md hover:bg-white/16 hover:border-white/50",
   dark: "rounded-pill border border-white/30 bg-button-dark text-hero-ink backdrop-blur-md hover:bg-button-dark-hover hover:border-white/45",

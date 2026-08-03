@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/hero/hero-section";
 import { Navbar } from "@/components/layout/navbar";
+import { AboutContact } from "@/components/sections/about-contact/about-contact";
 import { Approach } from "@/components/sections/approach";
 import { BelowHero } from "@/components/sections/below-hero";
 import { Capabilities } from "@/components/sections/capabilities/capabilities";
@@ -18,6 +19,7 @@ export default function Home() {
         <Capabilities />
         <Approach />
         <Stack />
+        <AboutContact />
       </main>
     </>
   );
