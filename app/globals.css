@@ -81,8 +81,8 @@
   --color-button-light-hover: var(--warm-100);
 
   /* Glass — navbar on scroll, hero cards over video */
-  --glass-bg: rgb(255 255 255 / 0.5);
-  --glass-bg-strong: rgb(255 255 255 / 0.7);
+  --glass-bg: rgb(255 255 255 / 0.74);
+  --glass-bg-strong: rgb(255 255 255 / 0.88);
   --glass-border: rgb(255 255 255 / 0.6);
   --glass-blur: 30px;
   --glass-saturate: 190%;
@@ -134,8 +134,8 @@
   --color-button-light: var(--warm-950);
   --color-button-light-hover: #24231e;
 
-  --glass-bg: rgb(18 18 16 / 0.5);
-  --glass-bg-strong: rgb(18 18 16 / 0.72);
+  --glass-bg: rgb(18 18 16 / 0.74);
+  --glass-bg-strong: rgb(18 18 16 / 0.88);
   --glass-border: rgb(255 255 255 / 0.14);
   --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
 
@@ -251,7 +251,7 @@
   --duration-slow: 520ms;
 
   /* Chrome */
-  --height-nav: 62px;
+  --height-nav: 54px;
 }
 
 /* ==========================================================================

@@ -21,7 +21,7 @@ export function useScrolled(threshold = 8) {
  * i.e. the nav is no longer sitting on top of it.
  */
 /** `offset` should track the --height-nav token. */
-export function usePastSection(id: string, offset = 62) {
+export function usePastSection(id: string, offset = 54) {
   const [past, setPast] = useState(false);
 
   useEffect(() => {
