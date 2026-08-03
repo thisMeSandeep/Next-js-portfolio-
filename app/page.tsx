@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/hero/hero-section";
+import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { AboutContact } from "@/components/sections/about-contact/about-contact";
 import { Approach } from "@/components/sections/approach";
@@ -14,13 +15,13 @@ export default function Home() {
       <main className="flex flex-1 flex-col">
         <HeroSection />
         <BelowHero />
-
         <SelectedWork />
         <Capabilities />
         <Approach />
         <Stack />
         <AboutContact />
       </main>
+      <Footer />
     </>
   );
 }
