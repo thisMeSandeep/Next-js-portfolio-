@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { fontVariables } from "@/lib/fonts";
 import { DEFAULT_THEME, themeInitScript } from "@/lib/theme";
@@ -28,7 +29,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+        </ThemeProvider>
       </body>
     </html>
   );

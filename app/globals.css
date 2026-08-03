@@ -267,6 +267,28 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Lenis owns scrolling once it mounts (see components/providers). */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
   body {
     background-color: var(--color-canvas);
     color: var(--color-ink);
