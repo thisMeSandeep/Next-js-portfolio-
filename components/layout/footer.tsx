@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
 
-import { footer } from "@/data/footer";
+import { SectionLink } from "@/components/layout/section-link";
+import { footer, footerColumns } from "@/data/footer";
 import { site } from "@/data/site";
 
 export function Footer() {
@@ -36,14 +36,14 @@ export function Footer() {
             </div>
           </div>
 
-          {footer.columns.map((column) => (
+          {footerColumns.map((column) => (
             <nav key={column.title}>
               <p className="eyebrow">{column.title}</p>
 
               <ul className="mt-5 space-y-[10px]">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <Link
+                    <SectionLink
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noreferrer" : undefined}
@@ -53,7 +53,7 @@ export function Footer() {
                       {link.external && (
                         <ArrowUpRight size={12} className="text-ink-faint" />
                       )}
-                    </Link>
+                    </SectionLink>
                   </li>
                 ))}
               </ul>

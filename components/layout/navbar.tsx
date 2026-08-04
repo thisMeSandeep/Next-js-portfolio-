@@ -2,18 +2,25 @@
 
 import { List, X } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { SectionLink, useSectionHref } from "@/components/layout/section-link";
 import { Button } from "@/components/ui/button";
 import { navCta, navLinks, site } from "@/data/site";
 import { useScrolled, usePastSection } from "@/lib/hooks/use-nav-state";
 import { cn } from "@/lib/utils";
 
-export function Navbar({ heroId = "hero" }: { heroId?: string }) {
+type NavbarProps = {
+  heroId?: string;
+  /** Pages without a hero (e.g. /blog) render the solid nav from first paint. */
+  hasHero?: boolean;
+};
+
+export function Navbar({ heroId = "hero", hasHero = true }: NavbarProps) {
   const scrolled = useScrolled();
   const pastHero = usePastSection(heroId);
   const [menuOpen, setMenuOpen] = useState(false);
+  const ctaHref = useSectionHref(navCta.href);
 
   // A resize past the md breakpoint should not leave the sheet stranded open.
   useEffect(() => {
@@ -24,7 +31,7 @@ export function Navbar({ heroId = "hero" }: { heroId?: string }) {
     return () => mq.removeEventListener("change", close);
   }, [menuOpen]);
 
-  const onHero = !pastHero;
+  const onHero = hasHero && !pastHero;
 
   return (
     <header
@@ -36,7 +43,7 @@ export function Navbar({ heroId = "hero" }: { heroId?: string }) {
       )}
     >
       <div className="mx-auto flex h-[var(--height-nav)] w-full max-w-[1560px] items-center justify-between px-6 md:px-14">
-        <Link
+        <SectionLink
           href="#hero"
           className={cn(
             "flex items-center gap-2 text-[1rem] font-semibold tracking-tight transition-colors duration-[var(--duration-base)]",
@@ -45,11 +52,11 @@ export function Navbar({ heroId = "hero" }: { heroId?: string }) {
         >
           {site.name}
           <span className="size-[6px] rounded-pill bg-accent" aria-hidden />
-        </Link>
+        </SectionLink>
 
         <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
-            <Link
+            <SectionLink
               key={link.href}
               href={link.href}
               className={cn(
@@ -60,13 +67,13 @@ export function Navbar({ heroId = "hero" }: { heroId?: string }) {
               )}
             >
               {link.label}
-            </Link>
+            </SectionLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
           <Button
-            href={navCta.href}
+            href={ctaHref}
             variant={onHero ? "dark" : "light"}
             size="sm"
             className="px-5"
@@ -107,13 +114,13 @@ export function Navbar({ heroId = "hero" }: { heroId?: string }) {
             <ul className="flex flex-col px-6 py-2">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <SectionLink
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
                     className="block border-b border-border-faint py-3 text-[0.9375rem] text-ink last:border-b-0"
                   >
                     {link.label}
-                  </Link>
+                  </SectionLink>
                 </li>
               ))}
             </ul>

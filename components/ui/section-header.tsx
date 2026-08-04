@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
 type SectionHeaderProps = {
-  /** Two-digit section number, e.g. "01". */
-  index: string;
+  /** Two-digit section number, e.g. "01". Omitted on standalone pages. */
+  index?: string;
   label: string;
   /** Right-aligned mono note, e.g. "2024–2025". */
   meta?: string;
@@ -23,7 +23,7 @@ export function SectionHeader({
     <div className={className}>
       <div className="flex items-baseline justify-between gap-6">
         <p className="eyebrow">
-          <span className="text-ink-faint/70">{index}</span>{" "}
+          {index && <span className="text-ink-faint/70">{index} </span>}
           <span className="text-ink-secondary">{label}</span>
         </p>
         {meta && <p className="eyebrow">{meta}</p>}
