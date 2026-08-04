@@ -22,7 +22,8 @@ export function HeroBackground() {
         aria-hidden
         className={cn(
           "size-full object-cover transition-[filter] duration-[var(--duration-slow)] ease-out-soft",
-          isDark && "brightness-[0.55] saturate-[0.8] hue-rotate-[-10deg]",
+          // night.mp4 is already dark footage — only take the edge off the highlights.
+          isDark && "brightness-[0.9]",
         )}
       >
         <source src={video.src} type="video/mp4" />
@@ -37,7 +38,7 @@ export function HeroBackground() {
         aria-hidden
         className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent"
       />
-      {isDark && <div aria-hidden className="absolute inset-0 bg-black/25" />}
+      {isDark && <div aria-hidden className="absolute inset-0 bg-black/10" />}
     </div>
   );
 }

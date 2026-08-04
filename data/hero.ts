@@ -2,6 +2,7 @@ import type { Theme } from "@/lib/theme";
 
 export type HeroVideo = {
   src: string;
+  /** First-frame stand-in while the video loads. */
   poster: string;
 };
 
@@ -23,11 +24,8 @@ export const hero = {
   scrollLabel: "Scroll",
 } as const;
 
-/**
- * Background video per theme. Only summer.mp4 ships today, so both themes
- * point at it — drop a second file in /public and swap the dark entry.
- */
+/** Background video per theme — swapped live by the theme toggle. */
 export const heroVideos: Record<Theme, HeroVideo> = {
   light: { src: "/summer.mp4", poster: "/summer.png" },
-  dark: { src: "/summer.mp4", poster: "/summer.png" },
+  dark: { src: "/night.mp4", poster: "/night.png" },
 };
