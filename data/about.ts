@@ -4,7 +4,7 @@ export type AboutFact = {
 };
 
 export const aboutSection = {
-  index: "05",
+  index: "06",
   label: "About",
   meta: "Who",
   heading:

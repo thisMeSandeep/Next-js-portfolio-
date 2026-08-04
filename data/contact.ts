@@ -1,5 +1,5 @@
 export const contactSection = {
-  index: "06",
+  index: "07",
   label: "Contact",
   heading: "Have an AI product, SaaS idea, or workflow worth building?",
   description:

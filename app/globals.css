@@ -268,11 +268,6 @@
   }
 
   /* Lenis owns scrolling once it mounts (see components/providers). */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-
   html.lenis {
     scroll-behavior: auto;
   }
@@ -312,6 +307,16 @@
       scroll-behavior: auto;
     }
   }
+}
+
+/*
+ * Unlayered on purpose: Lenis measures the document via a ResizeObserver on
+ * <html>, so a fixed height there freezes its scroll limit at the pre-load
+ * height and the page stops short. This must outrank any h-full utility.
+ */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
 /* ==========================================================================
